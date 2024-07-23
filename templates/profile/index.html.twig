@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CRUD and pagination with Symfony 7{% endblock %}
+
+{% block body %}
+<style>
+    .wrapper { margin: 1em auto; width: 80%; font: 16px/1.5 sans-serif; }    
+    .hidden {opacity:0;transition:2s;}
+</style>
+
+<div class="wrapper">
+
+    {# read and display all flash messages #}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <h2>CRUD and pagination with Symfony 7 ✅</h2>
+
+    <a class="btn btn-primary  btn-sm mb-2 float-end" href="{{ path('profile.create') }}">create Profile</a>
+    <table class="table">
+    <tbody>       
+        {% for profile in profiles %}
+            <tr class="table-secondary">
+                <td>{{ profile.name }} : {{ profile.description }}</td>
+                <td >
+                    <div class="d-flex gap-2">                    
+                        <a class="btn btn-outline-primary btn-sm" href="{{ path('profile.edit', {id: profile.id}) }}">edit</a>
+                        <a class="btn btn-outline-danger btn-sm" href="{{ path('profile.delete', {id: profile.id}) }}">delete</a>
+                    </div>
+                </td>
+            </tr>
+        {% endfor %}    
+    </tbody>
+    </table>
+    <div class="d-flex justify-content-center mt-4">
+    {{ knp_pagination_render(profiles)}}
+    </div>
+
+</div>
+
+{% block javascripts %}
+    <script type="text/javascript">
+    // timeout sur les flashes
+    setTimeout( () => { 
+        var divs = document.querySelectorAll('.alert');
+        for (let i = 0; i < divs.length; i++) {
+        divs[i].classList.add("hidden");
+}
+    }, 2000  )
+    </script>
+{% endblock %}
+{% endblock %}
