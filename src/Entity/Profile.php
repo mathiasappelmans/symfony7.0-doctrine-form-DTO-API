@@ -12,7 +12,7 @@ class Profile
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    private ?int $profileID = null;
+    private ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $name = null;
@@ -33,16 +33,13 @@ class Profile
     private ?int $weight = null;    
 
     #[ORM\Column(nullable: true)]
-    private ?int $imageID = null;
+    private ?int $image = null;
 
     #[ORM\Column(type: Types::SMALLINT, nullable: true)]
     private ?int $hidden = null;
 
     #[ORM\Column(type: Types::SMALLINT, nullable: true)]
-    private ?int $countryID = null;
-
-    #[ORM\Column(type: Types::SMALLINT, nullable: true)]
-    private ?int $poolID = null;
+    private ?int $country = null;
 
     #[ORM\Column(length: 255)]
     private ?string $gender = null;
@@ -51,21 +48,24 @@ class Profile
     private ?string $orientation = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $createTime = null;
+    private ?\DateTimeImmutable $createtime = null;
+
+    #[ORM\ManyToOne(inversedBy: 'profiles')]
+    private ?Pool $pool = null;
 
     public function __construct()
     {
-        $this->createTime = new \DateTimeImmutable();
+        $this->createtime = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
     {
-        return $this->profileID;
+        return $this->id;
     }
 
     public function setId(int $id): static
     {
-        $this->profileID = $id;
+        $this->id = $id;
 
         return $this;
     }
@@ -96,12 +96,12 @@ class Profile
 
     public function getProfileID(): ?int
     {
-        return $this->profileID;
+        return $this->id;
     }
 
-    public function setProfileID(int $profileID): static
+    public function setProfileID(int $id): static
     {
-        $this->profileID = $profileID;
+        $this->id = $id;
 
         return $this;
     }
@@ -154,14 +154,14 @@ class Profile
         return $this;
     }
 
-    public function getImageID(): ?int
+    public function getImage(): ?int
     {
-        return $this->imageID;
+        return $this->image;
     }
 
-    public function setImageID(?int $imageID): static
+    public function setImage(?int $image): static
     {
-        $this->imageID = $imageID;
+        $this->image = $image;
 
         return $this;
     }
@@ -178,26 +178,26 @@ class Profile
         return $this;
     }
 
-    public function getCountryID(): ?int
+    public function getCountry(): ?int
     {
-        return $this->countryID;
+        return $this->country;
     }
 
-    public function setCountryID(?int $countryID): static
+    public function setCountry(?int $country): static
     {
-        $this->countryID = $countryID;
+        $this->country = $country;
 
         return $this;
     }
 
-    public function getPoolID(): ?int
+    public function getPool(): ?Pool
     {
-        return $this->poolID;
+        return $this->pool;
     }
 
-    public function setPoolID(?int $poolID): static
+    public function setPool(?Pool $pool): static
     {
-        $this->poolID = $poolID;
+        $this->pool = $pool;
 
         return $this;
     }
@@ -226,14 +226,14 @@ class Profile
         return $this;
     }
 
-    public function getCreateTime(): ?\DateTimeImmutable
+    public function getCreatetime(): ?\DateTimeImmutable
     {
-        return $this->createTime;
+        return $this->createtime;
     }
 
-    public function setCreateTime(\DateTimeImmutable $createTime): static
+    public function setCreatetime(\DateTimeImmutable $createtime): static
     {
-        $this->createTime = $createTime;
+        $this->createtime = $createtime;
 
         return $this;
     }

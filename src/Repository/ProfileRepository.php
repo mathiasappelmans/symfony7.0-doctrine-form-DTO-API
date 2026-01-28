@@ -23,7 +23,9 @@ class ProfileRepository extends ServiceEntityRepository
     public function paginateProfiles(int $page, int $limit): PaginationInterface
     {
         return $this->paginator->paginate(
-            $this->createQueryBuilder('r'),
+            $this->createQueryBuilder('r')
+            ->select('r', 'p')
+            ->leftJoin('r.pool', 'p'),
             $page,
             $limit
         );

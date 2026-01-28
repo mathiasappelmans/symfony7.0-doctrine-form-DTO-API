@@ -4,6 +4,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+     newsapi_key: '%env(API_NEWS_KEY)%'
 
 services:
     # default configuration for services in *this* file
@@ -22,7 +23,13 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
-    App\Demo:
-        class: App\Demo
-        arguments:
-            $key: 'hello'
+    
+    
+#  Décommenter ces lignes pour injecter l'apikey dans le service
+#
+#    App\Services\ArticleApiProvider:
+#        arguments:
+#            $apikey: '%newsapi_key%'
+#
+#
+#  OU BIEN utiliser #[Autowire('%newsapi_key%')] dans ArticleApiProvider

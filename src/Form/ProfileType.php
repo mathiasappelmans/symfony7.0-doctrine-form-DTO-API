@@ -19,13 +19,13 @@ class ProfileType extends AbstractType
             ->add('plz')
             ->add('height')
             ->add('weight')
-            ->add('imageID')
+            ->add('image')
             ->add('hidden')
-            ->add('countryID')
-            ->add('poolID')
+            ->add('country')
+            ->add('pool')
             ->add('gender')
             ->add('orientation')
-            ->add('createTime', null, [
+            ->add('createtime', null, [
                 'widget' => 'single_text',
             ])
             ->add('save', SubmitType::class, ['label' => 'Save'])

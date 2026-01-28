@@ -1,0 +1,9 @@
+
+open cmd.exe and type 'mailpit'
+
+
+open .env and change the mailer:	MAILER_DSN=smtp://localhost:1025
+
+
+open browser localhost:8025
+

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ArticleController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { }
+</style>
+
+<div class="container example-wrapper">
+
+    {% for post in posts %}
+    <h1>{{ post.title }}</h1>
+    <h5>Category: {{ post.category.name|default('pas de catégorie') }}</h5>
+    <p>{{ post.content }}</p>        
+    {% endfor %}
+
+		<hr>
+
+    <h1 class="text-center m-4">News</h1>
+
+    <div class="border border-primary p-4 mb-5 rounded">
+    {{ form(form) }}
+    </div>
+
+    <ul>
+        {% for item in articles %}            
+            <li>
+                <div>
+									<b>{{ item.title }}</b>
+								</div>
+                <div class="p-6">{{ item.content }}</div>
+            </li>
+        {% endfor %}
+        
+    </ul>
+</div>
+{% endblock %}
